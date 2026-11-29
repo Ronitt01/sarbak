@@ -1,0 +1,12 @@
+{
+  "state": "Telangana",
+  "version": "tg-2026-11-draft",
+  "enabled": true,
+  "rule": "deactivation_notice",
+  "section": "TODO: confirm section number against the notified rules text",
+  "notice_days": 7,
+  "written_reasons_required": true,
+  "source_url": "https://thewire.in/labour/rahul-gandhi-releases-telangana-gig-worker-welfare-rules-4-5-lakh-workers-set-to-get-social-security",
+  "verified_on": null,
+  "note": "Values come from the PRD checklist and are NOT yet checked against the gazette. Set verified_on once checked."
+}

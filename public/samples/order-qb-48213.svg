@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Arial, Helvetica, sans-serif">
+  <rect width="360" height="640" fill="#f2f4f3"/>
+  <rect width="360" height="28" fill="#0f5132"/>
+  <text x="16" y="19" font-size="12" fill="#ffffff">21:58</text>
+  <text x="300" y="19" font-size="12" fill="#ffffff">4G  62%</text>
+  <rect y="28" width="360" height="56" fill="#157347"/>
+  <text x="16" y="62" font-size="18" font-weight="bold" fill="#ffffff">QuickBasket Partner</text>
+  <rect x="16" y="104" width="328" height="250" rx="10" fill="#ffffff" stroke="#d6dbd8"/>
+  <text x="32" y="136" font-size="13" fill="#5f6b66">Order ID</text>
+  <text x="32" y="160" font-size="20" font-weight="bold" fill="#1d2622">QB-48213</text>
+  <text x="32" y="196" font-size="13" fill="#5f6b66">Status</text>
+  <text x="32" y="218" font-size="16" fill="#1d2622">Delivered</text>
+  <text x="32" y="254" font-size="13" fill="#5f6b66">Delivered at</text>
+  <text x="32" y="276" font-size="16" fill="#1d2622">9:55 PM, Today</text>
+  <text x="32" y="312" font-size="13" fill="#5f6b66">Route</text>
+  <text x="32" y="334" font-size="14" fill="#1d2622">Kondapur store → Lake View Apts, Gate 2</text>
+  <rect x="16" y="370" width="328" height="74" rx="10" fill="#fdecec" stroke="#f1b5b5"/>
+  <text x="32" y="400" font-size="14" font-weight="bold" fill="#9b1c1c">Customer reported: Not received</text>
+  <text x="32" y="424" font-size="13" fill="#9b1c1c">Under review by QuickBasket</text>
+  <rect x="16" y="460" width="328" height="74" rx="10" fill="#ffffff" stroke="#d6dbd8"/>
+  <text x="32" y="490" font-size="13" fill="#5f6b66">Payout for this order</text>
+  <text x="32" y="516" font-size="18" font-weight="bold" fill="#1d2622">₹38</text>
+  <text x="250" y="516" font-size="14" fill="#9a6700">On hold</text>
+</svg>

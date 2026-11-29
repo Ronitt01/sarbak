@@ -1,26 +1,69 @@
 @import "tailwindcss";
 
+/* Single source of design tokens. Placeholder palette until the design pass. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f3ee;
+  --surface: #ffffff;
+  --ink: #1c1b19;
+  --ink-muted: #5c5852;
+  --line: #ddd6cb;
+  --accent: #b4410b;
+  --accent-ink: #ffffff;
+  --success: #1f7a3f;
+  --warning: #9a6700;
+  --error: #b42318;
+  --success-soft: #e3f1e7;
+  --error-soft: #fbe7e5;
+  --chat-bg: #efe9df;
+  --bubble-rider: #f9dcc8;
+  --bubble-bot: #ffffff;
+  --receipt: #fffaf1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-success-soft: var(--success-soft);
+  --color-error-soft: var(--error-soft);
+  --color-chat-bg: var(--chat-bg);
+  --color-bubble-rider: var(--bubble-rider);
+  --color-bubble-bot: var(--bubble-bot);
+  --color-receipt: var(--receipt);
+  /* Latin from Geist; Telugu and Devanagari glyphs fall through to bundled Noto. */
+  --font-sans: var(--font-geist-sans), var(--font-noto-te), var(--font-noto-deva), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .msg-in {
+    animation: msg-in 180ms ease-out both;
+  }
+  .rec-pulse {
+    animation: rec-pulse 1.2s ease-in-out infinite;
+  }
+}
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@keyframes rec-pulse {
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--error) 18%, transparent); }
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }

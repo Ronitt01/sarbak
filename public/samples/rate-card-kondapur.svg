@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" font-family="Arial, Helvetica, sans-serif">
+  <!-- Sample rate-card screenshot used for the seeded group alert. Not a real platform screen. -->
+  <rect width="360" height="640" fill="#f2f4f3"/>
+  <rect width="360" height="28" fill="#0f5132"/>
+  <text x="16" y="19" font-size="12" fill="#ffffff">10:02</text>
+  <rect y="28" width="360" height="56" fill="#157347"/>
+  <text x="16" y="62" font-size="18" font-weight="bold" fill="#ffffff">QuickBasket Partner</text>
+  <text x="24" y="124" font-size="20" font-weight="bold" fill="#1d2622">New rate card</text>
+  <text x="24" y="150" font-size="13" fill="#5f6b66">Kondapur store · effective Monday</text>
+  <rect x="16" y="176" width="328" height="160" rx="10" fill="#ffffff" stroke="#d6dbd8"/>
+  <text x="32" y="212" font-size="13" fill="#5f6b66">Per order (before)</text>
+  <text x="32" y="240" font-size="22" fill="#9b1c1c" text-decoration="line-through">₹25</text>
+  <text x="32" y="282" font-size="13" fill="#5f6b66">Per order (now)</text>
+  <text x="32" y="312" font-size="26" font-weight="bold" fill="#1d2622">₹18</text>
+  <text x="24" y="380" font-size="12" fill="#5f6b66">Incentives unchanged. Contact your fleet manager</text>
+  <text x="24" y="398" font-size="12" fill="#5f6b66">for questions.</text>
+  <rect x="0" y="600" width="360" height="40" fill="#000" fill-opacity="0.55"/>
+  <text x="12" y="626" font-size="13" fill="#fff">Sample screenshot · not a real platform screen</text>
+</svg>
