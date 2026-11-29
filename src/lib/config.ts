@@ -9,7 +9,8 @@ export const config = {
   sarvamKey: env.SARVAM_API_KEY?.trim() ?? "",
   anthropicKey: env.ANTHROPIC_API_KEY?.trim() ?? "",
   // Outside the project by default: SQLite touches its files on every read, and the dev server would reload in a loop.
-  dataDir: env.DATA_DIR || path.join(os.homedir(), ".sarbak", "data"),
+  // Vercel functions can only write to /tmp. shortcut: /tmp is per-instance and wiped on cold start; move to a hosted DB for real use.
+  dataDir: env.DATA_DIR || (env.VERCEL ? path.join(os.tmpdir(), "sarbak") : path.join(os.homedir(), ".sarbak", "data")),
   // Where verify links and PDF QR codes point. Set it to the public address when the app is hosted.
   publicUrl: (env.PUBLIC_URL || "http://localhost:3000").replace(/\/+$/, ""),
   // WhatsApp Cloud API (optional). All four values come from the Meta developer app; any one missing keeps WhatsApp off.
