@@ -6,7 +6,7 @@ Pick up here. Deadline: **Mon 30 Nov, code freeze 12 pm, submit by 6 pm** (hard 
 
 SARBAK (*Saboot Rahega, Bas Kaho · Rider ka Black Box*) is built on the earlier Bas Bol Do prototype. Every P0 rider and union feature works, plus every SARBAK step and the P1 extras: ledger view with live tamper demo, demo history, Claude screenshot reading, group alert, recorded-voice playback. Everything below was checked with `npm run check`, in the browser, and in a fresh Docker build.
 
-Committed locally on `main`. **The push to a public GitHub repo is still pending**: the GitHub CLI wasn't signed in on this laptop.
+Committed locally on `master`. **The push to a public GitHub repo is still pending**: the GitHub CLI wasn't signed in on this laptop.
 
 ## Run it
 
@@ -37,7 +37,7 @@ npm run dev                    # local dev on :3000
 
 ## Next, in order
 
-1. **Push (gate).** Run `gh auth login`, then `gh repo create sarbak --public --source . --push` (or add any public remote and `git push -u origin main`). Open the repo in a private window to confirm it's public.
+1. **Push (gate).** Run `gh auth login`, then `gh repo create sarbak --public --source . --push` (or add any public remote and `git push -u origin master`). Open the repo in a private window to confirm it's public.
 2. **Fresh-clone test on a friend's laptop (gate):** clone, `docker compose up`, home screen within 3 minutes, no `.env`.
 3. **Real-device test:** mic, camera and location on a phone on the same network.
 4. **Monday:** code freeze at 12 pm, then the video, the deck and submission by 6 pm.
