@@ -48,6 +48,7 @@ New since the first handoff, all checked by `npm run check` (now four scripts), 
 - Claude screenshot reading (`src/lib/screenshots.ts`, `claude-opus-5-5` with structured output) runs when `ANTHROPIC_API_KEY` is set and `MOCK_MODE=false`. It hasn't been called with a real key yet.
 - Group alert in the inbox from six seeded Kondapur riders (`ensureGroupSeed` / `groupAlerts` in `src/lib/union.ts`). Ravi can forward "Sample: rate card" to join it.
 - Recorded voices: drop the files in `public/voices/` (naming rules are in the README there).
+- **Real WhatsApp channel** (`src/lib/whatsapp.ts`, webhook at `/api/whatsapp`): off unless all four `WHATSAPP_*` values are set. It checks Meta's signature, skips retried deliveries, and pushes union outcomes to the rider. `scripts/whatsapp-check.mts` replays Meta-shaped webhooks with the network mocked; it has **not** run against Meta yet. Setup steps are in the README, under "Real WhatsApp".
 
 ## Not verified yet
 

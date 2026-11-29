@@ -112,9 +112,16 @@ export async function writeCasePdf(caseId: string): Promise<string> {
       const photo = items.find((i) => i.id === e.photo_item);
       doc.moveDown(0.4).fontSize(11).fillColor("#1c1b19").font(LATIN)
         .text(`${e.id} · ${e.order_id ? `Order ${e.order_id}` : "no order number"} · ${e.status === "sealed" ? "sealed" : "voice only, not sealed"} · ${ist(e.sealed_at)}`);
+      let embedded = false;
       if (photo && /\.(jpe?g|png)$/i.test(photo.file_path) && fs.existsSync(photo.file_path)) {
-        doc.image(photo.file_path, { fit: [140, 140] }); // real photos only; the drawn SVG samples can't be embedded
-      } else if (photo) row(doc, "Handover photo", `${photo.id} (in the evidence list)`);
+        try {
+          doc.image(photo.file_path, { fit: [140, 140] }); // real photos only; the drawn SVG samples can't be embedded
+          embedded = true;
+        } catch {
+          // A photo PDFKit can't decode (CMYK, unusual JPEG) must not sink the whole complaint.
+        }
+      }
+      if (photo && !embedded) row(doc, "Handover photo", `${photo.id} (in the evidence list)`);
       if (note?.transcript) {
         doc.fontSize(10).fillColor("#1c1b19");
         write(doc, `“${redactPhones(note.transcript)}”`);

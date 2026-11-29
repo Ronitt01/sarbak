@@ -7,6 +7,7 @@ import { notifyOutcome } from "./chat/engine";
 import { config } from "./config";
 import { saveItem } from "./evidence";
 import { SAMPLES, readSample } from "./screenshots";
+import { pushToRider } from "./whatsapp";
 
 export type Status = "draft" | "sent" | "in review" | "resolved";
 export type OutcomeResult = "ID restored" | "pay recovered" | "rejected";
@@ -73,8 +74,10 @@ export function recordOutcome(caseId: string, result: OutcomeResult, amount?: nu
     db.prepare("INSERT INTO outcomes (case_id, result, amount_inr, recorded_at) VALUES (?,?,?,?)")
       .run(caseId, result, amountInr, new Date().toISOString());
     db.prepare("UPDATE cases SET status = 'resolved' WHERE id = ?").run(caseId);
-    notifyOutcome(caseId, result, amountInr ?? undefined);
+    const msg = notifyOutcome(caseId, result, amountInr ?? undefined);
     db.exec("COMMIT");
+    // After the commit: a WhatsApp failure must not undo the recorded outcome. The web chat sees it on its next poll.
+    pushToRider([msg]).catch((e) => console.error("whatsapp outcome push failed", e));
   } catch (e) {
     db.exec("ROLLBACK");
     throw e;

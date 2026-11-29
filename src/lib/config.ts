@@ -12,6 +12,14 @@ export const config = {
   dataDir: env.DATA_DIR || path.join(os.homedir(), ".sarbak", "data"),
   // Where verify links and PDF QR codes point. Set it to the public address when the app is hosted.
   publicUrl: (env.PUBLIC_URL || "http://localhost:3000").replace(/\/+$/, ""),
+  // WhatsApp Cloud API (optional). All four values come from the Meta developer app; any one missing keeps WhatsApp off.
+  whatsapp: {
+    token: env.WHATSAPP_TOKEN?.trim() ?? "",
+    phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID?.trim() ?? "",
+    verifyToken: env.WHATSAPP_VERIFY_TOKEN?.trim() ?? "",
+    appSecret: env.WHATSAPP_APP_SECRET?.trim() ?? "",
+    graphVersion: env.WHATSAPP_GRAPH_VERSION?.trim() || "v27.0",
+  },
 };
 
 export type ServiceMode = "Mock" | "Live" | "key not set" | "not built yet";
@@ -26,8 +34,15 @@ export function services() {
     { name: "Text-to-speech", provider: "Sarvam", mode: modeFor(config.sarvamKey, false), fallback: "Browser voice, then text" },
     { name: "Screenshot reading", provider: "Claude", mode: modeFor(config.anthropicKey, true), fallback: "Bundled sample screenshots; other screenshots saved but not read" },
     { name: "Fact extraction from words", provider: "Claude", mode: modeFor(config.anthropicKey, false), fallback: "Rule-based extractor" },
+    { name: "WhatsApp channel", provider: "Meta", mode: whatsappMode(), fallback: "Web chat (the WhatsApp simulator)" },
   ];
 }
 
 export const appMode = (): "Mock" | "Live" =>
-  services().some((s) => s.mode === "Live") ? "Live" : "Mock";
+  services().some((s) => s.mode === "Live" && s.provider !== "Meta") ? "Live" : "Mock"; // "Live" means paid AI is on; WhatsApp is a channel
+
+// WhatsApp is a channel, not a paid AI call, so MOCK_MODE does not switch it off: it is live once all four values are set.
+export const whatsappLive = () => Object.values(config.whatsapp).every(Boolean);
+function whatsappMode(): ServiceMode {
+  return whatsappLive() ? "Live" : "key not set";
+}

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { handle, suggestions, currentStep, type Input } from "@/lib/chat/engine";
+import { imageExt } from "@/lib/evidence";
 import { isPhotoSampleId, isSampleId, readPhotoSample, readSample } from "@/lib/screenshots";
 
 const MAX_AUDIO = 5 * 1024 * 1024; // 30 s of Opus is ~200 KB
@@ -15,14 +16,6 @@ const Fields = z.object({
   lon: z.coerce.number().min(-180).max(180).optional(),
   accuracy: z.coerce.number().min(0).max(100_000).optional(),
 });
-
-// Only real image formats from riders; the magic bytes decide, not the browser's claimed type.
-function imageExt(b: Uint8Array): string | null {
-  if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "png";
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpg";
-  if (String.fromCharCode(...b.slice(0, 4)) === "RIFF" && String.fromCharCode(...b.slice(8, 12)) === "WEBP") return "webp";
-  return null;
-}
 
 const bad = (error: string, status = 400) => Response.json({ error }, { status });
 

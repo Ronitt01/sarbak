@@ -726,11 +726,11 @@ const STEPS: Record<Step, (turn: Turn, ctx: Ctx) => void | Promise<void>> = {
 };
 
 /** Called by the union side when it records an outcome. */
-export function notifyOutcome(caseId: string, result: "ID restored" | "pay recovered" | "rejected", amount?: number) {
+export function notifyOutcome(caseId: string, result: "ID restored" | "pay recovered" | "rejected", amount?: number): Msg {
   const lang = getRider().language;
   const key: Key = result === "ID restored" ? "outcome_restored" : result === "pay recovered" ? "outcome_paid" : "outcome_rejected";
   const vars = { amount: amount ?? 0 };
-  insertMsg("bot", lang, t(key, lang, vars), lang === "en" ? null : t(key, "en", vars), [{ kind: "outcome", result }, { kind: "case", caseId }],
+  return insertMsg("bot", lang, t(key, lang, vars), lang === "en" ? null : t(key, "en", vars), [{ kind: "outcome", result }, { kind: "case", caseId }],
     undefined, result === "pay recovered" ? undefined : key);
 }
 

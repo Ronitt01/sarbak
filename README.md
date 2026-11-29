@@ -60,3 +60,16 @@ Needs Node 22.13+ (uses the built-in `node:sqlite`; Docker uses Node 24). Data l
 - `ANTHROPIC_API_KEY` + `MOCK_MODE=false`: Claude (`claude-opus-5-5`) reads uploaded PNG/JPEG/WebP screenshots (order ID, time, status, payout, block reason, rate card). Bundled samples always use fixtures.
 - `SARVAM_API_KEY` + `MOCK_MODE=false`: Sarvam speech-to-text for voice notes.
 - Recorded voices: put the team's recordings of fixed bot lines in `public/voices/` (see the README there). Play uses them before the browser voice.
+
+## Real WhatsApp (optional)
+
+The same conversation engine also runs behind the WhatsApp Cloud API. With no WhatsApp values set, nothing changes.
+
+1. In the Meta developer dashboard, create an app, add **WhatsApp**, and note the test number's **Phone number ID**, a **temporary access token** (it lasts 24 hours) and the app's **App secret**. Add and verify the phones you will message from.
+2. Choose any string as a **verify token**, then set `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` in `.env` (see `.env.example`), and set `PUBLIC_URL` to your public address so verify links and PDF links work on the phone.
+3. Expose the app over HTTPS, for example `cloudflared tunnel --url http://localhost:3000`, and register `https://<tunnel>/api/whatsapp` with the verify token as the webhook in Meta; subscribe to `messages`.
+4. `/status` shows "WhatsApp channel: Live".
+
+How it maps: text, voice notes, photos (a caption becomes the note; caption "screenshot" for app screenshots), shared locations and reply-button taps go in; replies come back as text, reply buttons, or a location request. Outcomes the union records are pushed to the rider. Voice notes need `SARVAM_API_KEY` and `MOCK_MODE=false` to be transcribed; without them, type the note or put it in the photo caption.
+
+Prototype limits: every WhatsApp sender is treated as the one demo rider (Ravi); the diary's 3-minute reminder reaches WhatsApp only on the rider's next message; replies outside WhatsApp's 24-hour window would need approved templates.

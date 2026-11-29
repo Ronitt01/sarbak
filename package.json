@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check": "tsx scripts/evidence-check.mts && tsx scripts/ledger-check.mts && tsx scripts/flow-check.mts && tsx scripts/sarbak-check.mts"
+    "check": "tsx scripts/evidence-check.mts && tsx scripts/ledger-check.mts && tsx scripts/flow-check.mts && tsx scripts/sarbak-check.mts && tsx scripts/whatsapp-check.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
